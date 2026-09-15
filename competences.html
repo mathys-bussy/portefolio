@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compétences — Mathys Bussy</title>
+<meta name="description" content="Compétences techniques de Mathys Bussy, étudiant en BTS SIO option SISR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="logo">Mathys <span>Bussy</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="profil.html">Profil</a></li>
+      <li><a href="competences.html" class="active">Compétences</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="wrap">
+      <span class="tag">Compétences</span>
+      <h1>Outils et technologies</h1>
+      <p>Les systèmes, technologies réseau et outils que j'utilise et que je maîtrise.</p>
+    </div>
+  </div>
+
+  <section class="skills">
+    <div class="wrap">
+      <div class="skill-groups">
+        <div class="skill-card" style="--group-color:#3b6ea5">
+          <h3>Systèmes</h3>
+          <div class="chip-list">
+            <span class="chip">Windows Server</span>
+            <span class="chip">Active Directory</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Debian</span>
+            <span class="chip">Ubuntu</span>
+            <span class="chip">Samba</span>
+          </div>
+        </div>
+        <div class="skill-card" style="--group-color:#1c3654">
+          <h3>Réseau &amp; sécurité</h3>
+          <div class="chip-list">
+            <span class="chip">Cisco (IOS)</span>
+            <span class="chip">VLAN</span>
+            <span class="chip">Routage</span>
+            <span class="chip">pfSense</span>
+          </div>
+        </div>
+        <div class="skill-card" style="--group-color:#5b8dbe">
+          <h3>Web &amp; bases de données</h3>
+          <div class="chip-list">
+            <span class="chip">PHP</span>
+            <span class="chip">phpMyAdmin</span>
+            <span class="chip">MySQL</span>
+          </div>
+        </div>
+      </div>
+      <!-- TODO Mathys : tu peux ajouter une 4e carte (ex. "Outils de travail" : Git, Packet Tracer, GNS3...) si tu en utilises d'autres -->
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Mathys Bussy — BTS SIO option SISR</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

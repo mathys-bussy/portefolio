@@ -8,437 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy-900:#0b1929;
-    --navy-800:#14283f;
-    --navy-700:#1c3654;
-    --blue-600:#3b6ea5;
-    --blue-500:#5b8dbe;
-    --slate-700:#334155;
-    --slate-600:#4b5563;
-    --slate-400:#94a3b8;
-    --slate-200:#e2e8f0;
-    --slate-100:#eef2f6;
-    --bg:#f7f9fb;
-    --white:#ffffff;
-    --font-sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
-    --radius:6px;
-    --max-width:1040px;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-
-  html{scroll-behavior:smooth;}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
-  }
-
-  body{
-    font-family:var(--font-sans);
-    color:var(--slate-700);
-    background:var(--bg);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  a{color:inherit;text-decoration:none;}
-
-  .wrap{
-    max-width:var(--max-width);
-    margin:0 auto;
-    padding:0 24px;
-  }
-
-  /* ---------- HEADER ---------- */
-  header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(11,25,41,0.97);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--navy-700);
-  }
-
-  .nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    height:64px;
-  }
-
-  .logo{
-    font-weight:700;
-    font-size:1.05rem;
-    color:var(--white);
-    letter-spacing:-0.01em;
-  }
-  .logo span{color:var(--blue-500);}
-
-  .nav-links{
-    display:flex;
-    gap:32px;
-    list-style:none;
-  }
-
-  .nav-links a{
-    color:var(--slate-400);
-    font-size:0.92rem;
-    font-weight:500;
-    transition:color 0.15s ease;
-  }
-  .nav-links a:hover, .nav-links a:focus-visible{color:var(--white);}
-
-  .nav-toggle{
-    display:none;
-    background:none;
-    border:none;
-    color:var(--white);
-    font-size:1.5rem;
-    cursor:pointer;
-    line-height:1;
-    padding:8px;
-  }
-
-  @media (max-width:720px){
-    .nav-links{
-      position:absolute;
-      top:64px;
-      left:0;
-      right:0;
-      background:var(--navy-900);
-      flex-direction:column;
-      gap:0;
-      max-height:0;
-      overflow:hidden;
-      transition:max-height 0.25s ease;
-      border-bottom:1px solid var(--navy-700);
-    }
-    .nav-links.open{max-height:280px;}
-    .nav-links a{
-      display:block;
-      padding:16px 24px;
-      border-top:1px solid var(--navy-700);
-    }
-    .nav-toggle{display:block;}
-  }
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--blue-500);
-    outline-offset:2px;
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    background:linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
-    color:var(--white);
-    padding:88px 0 96px;
-    overflow:hidden;
-  }
-
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    gap:48px;
-    align-items:center;
-  }
-
-  @media (max-width:820px){
-    .hero-grid{grid-template-columns:1fr; text-align:left;}
-    .hero-art{order:-1; max-width:320px; margin:0 auto 16px;}
-  }
-
-  .eyebrow{
-    font-family:var(--font-mono);
-    font-size:0.82rem;
-    color:var(--blue-500);
-    margin-bottom:18px;
-    opacity:0;
-    animation:fadeUp 0.6s ease forwards;
-  }
-
-  .hero h1{
-    font-size:clamp(2rem, 4vw, 2.9rem);
-    font-weight:700;
-    line-height:1.15;
-    letter-spacing:-0.015em;
-    color:var(--white);
-    margin-bottom:20px;
-    opacity:0;
-    animation:fadeUp 0.6s ease 0.08s forwards;
-  }
-
-  .hero p{
-    font-size:1.08rem;
-    color:var(--slate-400);
-    max-width:46ch;
-    margin-bottom:32px;
-    opacity:0;
-    animation:fadeUp 0.6s ease 0.16s forwards;
-  }
-
-  .hero-actions{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    opacity:0;
-    animation:fadeUp 0.6s ease 0.24s forwards;
-  }
-
-  @keyframes fadeUp{
-    from{opacity:0; transform:translateY(14px);}
-    to{opacity:1; transform:translateY(0);}
-  }
-
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:12px 22px;
-    border-radius:var(--radius);
-    font-weight:600;
-    font-size:0.95rem;
-    transition:background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    border:1px solid transparent;
-  }
-  .btn:active{transform:translateY(1px);}
-
-  .btn-primary{
-    background:var(--blue-600);
-    color:var(--white);
-  }
-  .btn-primary:hover{background:var(--blue-500);}
-
-  .btn-ghost{
-    border-color:var(--navy-700);
-    color:var(--slate-200);
-  }
-  .btn-ghost:hover{border-color:var(--blue-500); color:var(--white);}
-
-  .hero-art{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .hero-art svg{width:100%; height:auto; max-width:340px;}
-
-  /* ---------- SECTIONS ---------- */
-  section{padding:80px 0;}
-
-  .section-head{
-    margin-bottom:40px;
-    max-width:60ch;
-  }
-
-  .section-head .tag{
-    font-family:var(--font-mono);
-    font-size:0.8rem;
-    color:var(--blue-600);
-    display:block;
-    margin-bottom:10px;
-  }
-
-  .section-head h2{
-    font-size:1.7rem;
-    font-weight:700;
-    color:var(--navy-900);
-    letter-spacing:-0.01em;
-  }
-
-  /* ---------- ABOUT ---------- */
-  .about{background:var(--white); border-bottom:1px solid var(--slate-200);}
-
-  .about-content{
-    display:grid;
-    grid-template-columns:1.4fr 1fr;
-    gap:48px;
-  }
-
-  @media (max-width:720px){
-    .about-content{grid-template-columns:1fr;}
-  }
-
-  .about-content p{
-    font-size:1.02rem;
-    color:var(--slate-600);
-    margin-bottom:16px;
-  }
-
-  .facts{
-    background:var(--slate-100);
-    border-left:3px solid var(--blue-600);
-    border-radius:0 var(--radius) var(--radius) 0;
-    padding:22px 24px;
-    align-self:start;
-  }
-
-  .facts dt{
-    font-family:var(--font-mono);
-    font-size:0.78rem;
-    color:var(--slate-400);
-    margin-top:14px;
-  }
-  .facts dt:first-child{margin-top:0;}
-
-  .facts dd{
-    font-weight:600;
-    color:var(--navy-900);
-    font-size:0.98rem;
-  }
-
-  /* ---------- SKILLS ---------- */
-  .skills{background:var(--bg);}
-
-  .skill-groups{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:24px;
-  }
-
-  @media (max-width:820px){
-    .skill-groups{grid-template-columns:1fr;}
-  }
-
-  .skill-card{
-    background:var(--white);
-    border:1px solid var(--slate-200);
-    border-top:3px solid var(--group-color, var(--blue-600));
-    border-radius:var(--radius);
-    padding:24px;
-  }
-
-  .skill-card h3{
-    font-size:1rem;
-    color:var(--navy-900);
-    margin-bottom:16px;
-  }
-
-  .chip-list{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-
-  .chip{
-    font-family:var(--font-mono);
-    font-size:0.8rem;
-    background:var(--slate-100);
-    color:var(--slate-700);
-    padding:6px 10px;
-    border-radius:4px;
-    border:1px solid var(--slate-200);
-  }
-
-  /* ---------- PROJECTS ---------- */
-  .projects{background:var(--white); border-top:1px solid var(--slate-200);}
-
-  .project{
-    border:1px solid var(--slate-200);
-    border-left:4px solid var(--proj-color, var(--blue-600));
-    border-radius:var(--radius);
-    padding:28px 30px;
-    margin-bottom:20px;
-  }
-  .project:last-child{margin-bottom:0;}
-
-  .project-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-bottom:6px;
-  }
-
-  .project-head h3{
-    font-size:1.2rem;
-    color:var(--navy-900);
-  }
-
-  .project-context{
-    font-family:var(--font-mono);
-    font-size:0.78rem;
-    color:var(--slate-400);
-  }
-
-  .project p{
-    color:var(--slate-600);
-    margin:14px 0 16px;
-    max-width:70ch;
-  }
-
-  .project .chip-list{margin-bottom:0;}
-
-  /* ---------- CONTACT ---------- */
-  .contact{
-    background:linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
-    color:var(--white);
-    text-align:left;
-  }
-
-  .contact .section-head h2{color:var(--white);}
-  .contact .section-head .tag{color:var(--blue-500);}
-
-  .contact-row{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-    margin-top:8px;
-  }
-
-  .contact-card{
-    background:var(--navy-700);
-    border:1px solid var(--navy-700);
-    border-radius:var(--radius);
-    padding:18px 22px;
-    flex:1;
-    min-width:220px;
-    transition:border-color 0.15s ease, transform 0.1s ease;
-  }
-  .contact-card:hover{border-color:var(--blue-500); transform:translateY(-2px);}
-
-  .contact-card .label{
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    color:var(--slate-400);
-    display:block;
-    margin-bottom:6px;
-  }
-  .contact-card .value{
-    font-weight:600;
-    font-size:1rem;
-    word-break:break-word;
-  }
-
-  footer{
-    background:var(--navy-900);
-    color:var(--slate-400);
-    text-align:center;
-    font-size:0.85rem;
-    padding:24px 0;
-    border-top:1px solid var(--navy-700);
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
   <nav class="nav wrap">
-    <a href="#top" class="logo">Mathys <span>Bussy</span></a>
+    <a href="index.html" class="logo">Mathys <span>Bussy</span></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about">Profil</a></li>
-      <li><a href="#skills">Compétences</a></li>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="profil.html">Profil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   </nav>
 </header>
 
-<main id="top">
+<main>
 
   <section class="hero">
     <div class="wrap hero-grid">
@@ -447,8 +35,8 @@
         <h1>Administrer, configurer et sécuriser des infrastructures réseau.</h1>
         <p>Étudiant en 2ᵉ année de BTS Services Informatiques aux Organisations, je m'intéresse particulièrement aux réseaux et à leur configuration — de la conception à la sécurisation.</p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-          <a href="#contact" class="btn btn-ghost">Me contacter</a>
+          <a href="projets.html" class="btn btn-primary">Voir mes projets</a>
+          <a href="contact.html" class="btn btn-ghost">Me contacter</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -469,156 +57,27 @@
     </div>
   </section>
 
-  <section class="about" id="about">
+  <section class="home-links">
     <div class="wrap">
       <div class="section-head">
-        <span class="tag">Profil</span>
-        <h2>Qui je suis</h2>
+        <span class="tag">Sommaire</span>
+        <h2>Parcourir le portfolio</h2>
       </div>
-      <div class="about-content">
-        <div>
-          <p>Actuellement en 2ᵉ année de BTS Services Informatiques aux Organisations (SIO), option Solutions d'Infrastructure, Systèmes et Réseaux (SISR), je me forme à l'administration et à la sécurisation des infrastructures informatiques.</p>
-          <p>Je suis particulièrement intéressé par les réseaux et leur configuration : segmentation, routage, pare-feu et gestion centralisée des ressources font partie des sujets sur lesquels j'aime travailler concrètement, au-delà de la théorie.</p>
-          <p>Ce portfolio rassemble les projets et l'expérience de stage qui m'ont permis de mettre ces compétences en pratique.</p>
-        </div>
-        <dl class="facts">
-          <dt>Formation</dt>
-          <dd>BTS SIO — Option SISR</dd>
-          <dt>Année</dt>
-          <dd>2ᵉ année</dd>
-          <dt>Domaine de prédilection</dt>
-          <dd>Réseaux &amp; infrastructure</dd>
-          <dt>Contact</dt>
-          <dd>mathys.bussy07@gmail.com</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="skills" id="skills">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="tag">Compétences</span>
-        <h2>Outils et technologies</h2>
-      </div>
-      <div class="skill-groups">
-        <div class="skill-card" style="--group-color:#3b6ea5">
-          <h3>Systèmes</h3>
-          <div class="chip-list">
-            <span class="chip">Windows Server</span>
-            <span class="chip">Active Directory</span>
-            <span class="chip">Linux</span>
-            <span class="chip">Debian</span>
-            <span class="chip">Ubuntu</span>
-            <span class="chip">Samba</span>
-          </div>
-        </div>
-        <div class="skill-card" style="--group-color:#1c3654">
-          <h3>Réseau &amp; sécurité</h3>
-          <div class="chip-list">
-            <span class="chip">Cisco (IOS)</span>
-            <span class="chip">VLAN</span>
-            <span class="chip">Routage</span>
-            <span class="chip">pfSense</span>
-          </div>
-        </div>
-        <div class="skill-card" style="--group-color:#5b8dbe">
-          <h3>Web &amp; bases de données</h3>
-          <div class="chip-list">
-            <span class="chip">PHP</span>
-            <span class="chip">phpMyAdmin</span>
-            <span class="chip">MySQL</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="projects" id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="tag">Projets</span>
-        <h2>Ce que j'ai réalisé</h2>
-      </div>
-
-      <!-- Projet 1 -->
-      <div class="project" style="--proj-color:#3b6ea5">
-        <div class="project-head">
-          <h3>Configuration d'un réseau complet</h3>
-          <span class="project-context">TP — BTS SIO SISR</span>
-        </div>
-        <p>
-          Conception et mise en place d'une infrastructure réseau complète : paramétrage de commutateurs et
-          routeurs Cisco, segmentation en VLAN, déploiement d'un pare-feu pfSense pour la gestion du routage
-          et de la sécurité, ainsi que mise en place d'un annuaire Active Directory sur Windows Server pour
-          la gestion centralisée des utilisateurs et des ressources.
-          <!-- TODO Mathys : précise ici le plan d'adressage, les schémas réseau et ajoute des captures d'écran des configurations -->
-        </p>
-        <div class="chip-list">
-          <span class="chip">Cisco</span>
-          <span class="chip">pfSense</span>
-          <span class="chip">Windows Server</span>
-          <span class="chip">Active Directory</span>
-        </div>
-      </div>
-
-      <!-- Projet 2 -->
-      <div class="project" style="--proj-color:#1c3654">
-        <div class="project-head">
-          <h3>Stage de 1ère année</h3>
-          <span class="project-context">Stage en entreprise</span>
-        </div>
-        <p>
-          Participation à l'administration et à la maintenance du parc informatique, avec un usage quotidien
-          des systèmes Linux (Debian, Ubuntu) et Windows Server, ainsi que la mise en place et la configuration
-          du partage de fichiers via Samba.
-          <!-- TODO Mathys : ajoute le nom de l'entreprise, les dates du stage et détaille 2-3 missions concrètes -->
-        </p>
-        <div class="chip-list">
-          <span class="chip">Linux</span>
-          <span class="chip">Debian</span>
-          <span class="chip">Ubuntu</span>
-          <span class="chip">Windows Server</span>
-          <span class="chip">Samba</span>
-        </div>
-      </div>
-
-      <!-- Projet 3 -->
-      <div class="project" style="--proj-color:#5b8dbe">
-        <div class="project-head">
-          <h3>Développement d'un site web</h3>
-          <span class="project-context">Projet personnel / scolaire</span>
-        </div>
-        <p>
-          Développement d'un site web dynamique avec gestion de base de données via phpMyAdmin, incluant
-          la création et l'administration de la base de données ainsi que la connexion de l'application à
-          celle-ci.
-          <!-- TODO Mathys : précise l'objet du site, les fonctionnalités principales et ajoute un lien si le site est en ligne -->
-        </p>
-        <div class="chip-list">
-          <span class="chip">PHP</span>
-          <span class="chip">phpMyAdmin</span>
-          <span class="chip">MySQL</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="tag">Contact</span>
-        <h2>Échangeons</h2>
-      </div>
-      <div class="contact-row">
-        <a class="contact-card" href="mailto:mathys.bussy07@gmail.com">
-          <span class="label">Email</span>
-          <span class="value">mathys.bussy07@gmail.com</span>
+      <div class="home-link-grid">
+        <a class="home-link-card" href="profil.html" style="--card-color:#3b6ea5">
+          <h3>Profil</h3>
+          <p>Mon parcours en BTS SIO SISR et ce qui m'intéresse dans l'informatique.</p>
+          <span class="arrow">Découvrir →</span>
         </a>
-        <a class="contact-card" href="https://github.com/mathys-bussy" target="_blank" rel="noopener">
-          <span class="label">GitHub</span>
-          <span class="value">github.com/mathys-bussy</span>
+        <a class="home-link-card" href="competences.html" style="--card-color:#1c3654">
+          <h3>Compétences</h3>
+          <p>Systèmes, réseau, sécurité, web — les outils que je maîtrise.</p>
+          <span class="arrow">Découvrir →</span>
+        </a>
+        <a class="home-link-card" href="projets.html" style="--card-color:#5b8dbe">
+          <h3>Projets</h3>
+          <p>Mes réalisations concrètes : TP réseau, stage, développement web.</p>
+          <span class="arrow">Découvrir →</span>
         </a>
       </div>
     </div>
@@ -630,20 +89,6 @@
   <div class="wrap">Mathys Bussy — BTS SIO option SISR</div>
 </footer>
 
-<script>
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', isOpen);
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets — Mathys Bussy</title>
+<meta name="description" content="Projets réalisés par Mathys Bussy, étudiant en BTS SIO option SISR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="logo">Mathys <span>Bussy</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="profil.html">Profil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="projets.html" class="active">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="wrap">
+      <span class="tag">Projets</span>
+      <h1>Ce que j'ai réalisé</h1>
+      <p>TP, stage et projet personnel qui illustrent mes compétences en pratique.</p>
+    </div>
+  </div>
+
+  <section class="projects">
+    <div class="wrap">
+
+      <!-- Projet 1 -->
+      <div class="project" style="--proj-color:#3b6ea5">
+        <div class="project-head">
+          <h3>Configuration d'un réseau complet</h3>
+          <span class="project-context">TP — BTS SIO SISR</span>
+        </div>
+        <p>
+          Conception et mise en place d'une infrastructure réseau complète reproduisant un environnement
+          d'entreprise, de la couche réseau jusqu'à la gestion centralisée des utilisateurs.
+        </p>
+
+        <h4>Actions réalisées</h4>
+        <ul>
+          <li>Conception du schéma d'adressage IP et du plan de VLAN</li>
+          <li>Configuration des commutateurs Cisco : création des VLAN, ports trunk et d'accès</li>
+          <li>Configuration du routage inter-VLAN et des routeurs Cisco</li>
+          <li>Déploiement d'un pare-feu pfSense pour le filtrage des flux et la translation d'adresses (NAT)</li>
+          <li>Installation d'un contrôleur de domaine Active Directory sous Windows Server</li>
+          <li>Création des comptes utilisateurs, des groupes et des stratégies de groupe (GPO)</li>
+          <li>Tests de connectivité de bout en bout et vérification de la sécurité des flux</li>
+        </ul>
+
+        <h4>Compétences mobilisées</h4>
+        <ul>
+          <li>Concevoir une solution d'infrastructure réseau</li>
+          <li>Installer et configurer des équipements réseau et systèmes</li>
+          <li>Mettre en place et vérifier la sécurité d'une infrastructure</li>
+        </ul>
+        <!-- TODO Mathys : ajoute ici ton schéma réseau, le plan d'adressage précis et des captures d'écran des configurations -->
+
+        <div class="chip-list">
+          <span class="chip">Cisco</span>
+          <span class="chip">pfSense</span>
+          <span class="chip">Windows Server</span>
+          <span class="chip">Active Directory</span>
+        </div>
+      </div>
+
+      <!-- Projet 2 -->
+      <div class="project" style="--proj-color:#1c3654">
+        <div class="project-head">
+          <h3>Stage de 1ère année</h3>
+          <span class="project-context">Stage en entreprise</span>
+        </div>
+        <p>
+          Immersion en entreprise avec une participation active à l'administration et à la maintenance
+          du parc informatique, sur des environnements mixtes Linux et Windows.
+        </p>
+
+        <h4>Actions réalisées</h4>
+        <ul>
+          <li>Support et maintenance du parc informatique (postes utilisateurs et serveurs)</li>
+          <li>Administration quotidienne de systèmes Linux (Debian, Ubuntu) : mises à jour, gestion des services, dépannage</li>
+          <li>Administration de serveurs sous Windows Server</li>
+          <li>Mise en place et configuration d'un service de partage de fichiers via Samba</li>
+          <li>Assistance aux utilisateurs et résolution d'incidents courants</li>
+        </ul>
+
+        <h4>Compétences mobilisées</h4>
+        <ul>
+          <li>Administrer des systèmes informatiques</li>
+          <li>Répondre aux incidents et demandes d'assistance</li>
+          <li>Assurer la maintenance corrective et évolutive</li>
+        </ul>
+        <!-- TODO Mathys : ajoute le nom de l'entreprise (ou anonymise), les dates exactes du stage et 1-2 exemples concrets d'incidents résolus -->
+
+        <div class="chip-list">
+          <span class="chip">Linux</span>
+          <span class="chip">Debian</span>
+          <span class="chip">Ubuntu</span>
+          <span class="chip">Windows Server</span>
+          <span class="chip">Samba</span>
+        </div>
+      </div>
+
+      <!-- Projet 3 -->
+      <div class="project" style="--proj-color:#5b8dbe">
+        <div class="project-head">
+          <h3>Développement d'un site web</h3>
+          <span class="project-context">Projet personnel / scolaire</span>
+        </div>
+        <p>
+          Conception et développement d'un site web dynamique, incluant la partie base de données et la
+          logique serveur.
+        </p>
+
+        <h4>Actions réalisées</h4>
+        <ul>
+          <li>Conception du modèle de données (tables, relations)</li>
+          <li>Création et administration de la base de données via phpMyAdmin</li>
+          <li>Développement des pages dynamiques en PHP</li>
+          <li>Connexion de l'application à la base de données et écriture des requêtes SQL</li>
+          <li>Tests fonctionnels et correction des anomalies</li>
+        </ul>
+
+        <h4>Compétences mobilisées</h4>
+        <ul>
+          <li>Développer la partie back-end d'une application</li>
+          <li>Gérer des données via un système de gestion de base de données</li>
+        </ul>
+        <!-- TODO Mathys : précise l'objet du site (à quoi il sert), ses fonctionnalités principales, et ajoute un lien si le site est en ligne -->
+
+        <div class="chip-list">
+          <span class="chip">PHP</span>
+          <span class="chip">phpMyAdmin</span>
+          <span class="chip">MySQL</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Mathys Bussy — BTS SIO option SISR</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
