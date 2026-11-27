@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Photo stage — Mathys Bussy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f18;
+    --panel:#111a28;
+    --line:#22314a;
+    --text:#e6ebf2;
+    --muted:#8ea0b8;
+    --accent:#5b8dbe;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter', -apple-system, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    min-height:100vh;
+    padding:40px 24px 64px;
+  }
+  .page{max-width:1080px;margin:0 auto;}
+
+  .back{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+    font-size:0.92rem;
+    font-weight:500;
+    margin-bottom:36px;
+    transition:color 0.15s ease;
+  }
+  .back:hover{color:var(--text);}
+
+  h1{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-bottom:10px;
+  }
+  .lead{
+    color:var(--muted);
+    max-width:56ch;
+    margin-bottom:44px;
+  }
+
+  .gallery{
+    columns:2 380px;
+    column-gap:22px;
+  }
+  figure{
+    break-inside:avoid;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  figure img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  figcaption{
+    padding:14px 18px 16px;
+    font-size:0.92rem;
+    color:var(--muted);
+  }
+  figcaption strong{
+    display:block;
+    color:var(--text);
+    font-weight:600;
+    margin-bottom:2px;
+  }
+  .foot{
+    margin-top:30px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+</style>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="projets.html">← Retour aux projets</a>
+
+    <h1>Photo stage</h1>
+    <p class="lead">Quelques photos prises pendant mon stage de 1ʳᵉ année : salles techniques, baies réseau et matériel informatique.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="images/stage-1.jpg" alt="Trois baies informatiques dans une salle technique, avec des serveurs Dell EMC, des panneaux de brassage et des câbles de fibre optique jaunes" loading="lazy">
+        <figcaption><strong>Salle technique — baies serveur et réseau</strong>Baies hébergeant les serveurs, les panneaux de brassage et la fibre optique.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/stage-2.jpg" alt="Deux armoires de brassage avec de nombreux câbles réseau et de la fibre optique" loading="lazy">
+        <figcaption><strong>Armoires de brassage</strong>Panneaux de brassage cuivre et fibre, commutateurs et câblage.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/stage-3.jpg" alt="Pile d'unités centrales de bureau empilées dans un local de stockage" loading="lazy">
+        <figcaption><strong>Local de stockage du matériel</strong>Postes fixes en attente de reconditionnement ou de redéploiement.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/stage-4.jpg" alt="Cartons de matériel informatique dans le coffre d'un véhicule : écran, câbles, terminal de paiement et antivols" loading="lazy">
+        <figcaption><strong>Transport de matériel</strong>Matériel informatique récupéré lors d'une intervention sur site.</figcaption>
+      </figure>
+    </div>
+
+    <p class="foot">Page non référencée — accessible uniquement depuis la fiche du stage.</p>
+  </div>
+</body>
+</html>
