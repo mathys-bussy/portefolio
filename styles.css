@@ -107,7 +107,7 @@ header{
     transition:max-height 0.25s ease;
     border-bottom:1px solid var(--navy-700);
   }
-  .nav-links.open{max-height:280px;}
+  .nav-links.open{max-height:360px;}
   .nav-links a{
     display:block;
     padding:16px 24px;
@@ -479,4 +479,43 @@ footer{
   font-size:0.85rem;
   padding:24px 0;
   border-top:1px solid var(--navy-700);
+}
+
+/* ---------- LIENS DE BAS DE CARTE ---------- */
+.project-footer{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px solid var(--slate-200);
+}
+
+.project-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  font-size:0.92rem;
+  color:var(--blue-600);
+  transition:color 0.15s ease, gap 0.15s ease;
+}
+.project-link:hover{color:var(--navy-900); gap:12px;}
+
+/* ---------- PROCEDURES ---------- */
+.project ol{
+  color:var(--slate-600);
+  max-width:70ch;
+  padding-left:22px;
+  margin-bottom:6px;
+}
+.project ol li{margin-bottom:8px;}
+
+.project code{
+  font-family:var(--font-mono);
+  font-size:0.84rem;
+  background:var(--slate-100);
+  border:1px solid var(--slate-200);
+  border-radius:4px;
+  padding:1px 6px;
+  color:var(--navy-800);
 }
