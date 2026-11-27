@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procédures — Mathys Bussy</title>
+<meta name="description" content="Procédures d'installation et de configuration réalisées par Mathys Bussy : AD DS, DHCP, DNS, installation de services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="logo">Mathys <span>Bussy</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="profil.html">Profil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="procedures.html" class="active">Procédures</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="wrap">
+      <span class="tag">Procédures</span>
+      <h1>Mes procédures d'installation et de configuration</h1>
+      <p>Les étapes que je suis pour déployer les services d'une infrastructure Windows Server, liées au projet « Configuration d'un réseau complet ».</p>
+    </div>
+  </div>
+
+  <section class="projects">
+    <div class="wrap">
+
+      <!-- AD DS -->
+      <div class="project" style="--proj-color:#3b6ea5">
+        <div class="project-head">
+          <h3>AD DS</h3>
+          <span class="project-context">Windows Server — Active Directory Domain Services</span>
+        </div>
+        <p>
+          Installation et promotion d'un serveur en contrôleur de domaine afin de centraliser
+          l'authentification et la gestion des utilisateurs, des groupes et des ordinateurs.
+        </p>
+
+        <h4>Prérequis</h4>
+        <ul>
+          <li>Un serveur Windows Server à jour, nommé de façon explicite</li>
+          <li>Une adresse IP statique, le serveur utilisant sa propre adresse comme serveur DNS</li>
+        </ul>
+
+        <h4>Étapes</h4>
+        <ol>
+          <li>Renommer le serveur et configurer son adresse IP statique</li>
+          <li>Ouvrir le Gestionnaire de serveur puis « Ajouter des rôles et des fonctionnalités »</li>
+          <li>Sélectionner le rôle « Services AD DS » et accepter l'ajout des outils de gestion</li>
+          <li>Lancer l'installation, puis cliquer sur « Promouvoir ce serveur en contrôleur de domaine »</li>
+          <li>Choisir « Ajouter une nouvelle forêt » et saisir le nom de domaine racine (ex. <code>entreprise.local</code>)</li>
+          <li>Définir les niveaux fonctionnels, cocher DNS et saisir le mot de passe DSRM</li>
+          <li>Valider le nom NetBIOS et les chemins par défaut, lancer l'installation puis laisser le serveur redémarrer</li>
+        </ol>
+
+        <h4>Vérifications</h4>
+        <ul>
+          <li>Ouvrir « Utilisateurs et ordinateurs Active Directory » et créer des unités d'organisation (OU), des utilisateurs et des groupes</li>
+          <li>Joindre un poste client au domaine et ouvrir une session avec un compte du domaine</li>
+        </ul>
+        <!-- TODO Mathys : adapte les étapes à ce que tu as réellement fait (nom de domaine, version de Windows Server) et ajoute tes captures d'écran -->
+
+        <div class="chip-list">
+          <span class="chip">Windows Server</span>
+          <span class="chip">Active Directory</span>
+          <span class="chip">OU</span>
+          <span class="chip">GPO</span>
+        </div>
+      </div>
+
+      <!-- DHCP -->
+      <div class="project" style="--proj-color:#1c3654">
+        <div class="project-head">
+          <h3>DHCP</h3>
+          <span class="project-context">Windows Server — attribution automatique d'adresses IP</span>
+        </div>
+        <p>
+          Mise en place d'un serveur DHCP pour distribuer automatiquement aux postes leur adresse IP,
+          leur passerelle et leurs serveurs DNS.
+        </p>
+
+        <h4>Étapes</h4>
+        <ol>
+          <li>Installer le rôle « Serveur DHCP » depuis le Gestionnaire de serveur</li>
+          <li>Terminer la configuration DHCP pour autoriser le serveur dans Active Directory</li>
+          <li>Créer une nouvelle étendue : nom, plage d'adresses de début et de fin, masque de sous-réseau</li>
+          <li>Définir les exclusions (adresses réservées aux serveurs et aux équipements) et la durée du bail</li>
+          <li>Configurer les options : passerelle par défaut (003), serveurs DNS (006) et nom de domaine DNS (015)</li>
+          <li>Activer l'étendue</li>
+          <li>Créer si besoin des réservations pour associer une adresse IP à l'adresse MAC d'un équipement</li>
+        </ol>
+
+        <h4>Vérifications</h4>
+        <ul>
+          <li>Sur un poste client en adressage automatique, exécuter <code>ipconfig /release</code> puis <code>ipconfig /renew</code></li>
+          <li>Contrôler dans la console DHCP que le bail apparaît dans « Baux d'adresses »</li>
+        </ul>
+        <!-- TODO Mathys : ajoute ta plage d'adresses réelle, ton plan d'adressage et des captures de la console DHCP -->
+
+        <div class="chip-list">
+          <span class="chip">DHCP</span>
+          <span class="chip">Étendue</span>
+          <span class="chip">Réservation</span>
+          <span class="chip">Windows Server</span>
+        </div>
+      </div>
+
+      <!-- DNS -->
+      <div class="project" style="--proj-color:#5b8dbe">
+        <div class="project-head">
+          <h3>DNS</h3>
+          <span class="project-context">Windows Server — résolution de noms</span>
+        </div>
+        <p>
+          Configuration du service DNS pour permettre la résolution des noms d'hôtes et de domaine
+          au sein du réseau, indispensable au fonctionnement d'Active Directory.
+        </p>
+
+        <h4>Étapes</h4>
+        <ol>
+          <li>Installer le rôle « Serveur DNS » (installé automatiquement avec AD DS si coché lors de la promotion)</li>
+          <li>Ouvrir le Gestionnaire DNS et vérifier la zone de recherche directe du domaine</li>
+          <li>Créer une zone de recherche inversée pour le sous-réseau afin de résoudre les adresses IP en noms</li>
+          <li>Ajouter les enregistrements nécessaires : A (nom vers IP), PTR (IP vers nom) et CNAME (alias)</li>
+          <li>Configurer un redirecteur vers un DNS externe pour résoudre les noms d'Internet</li>
+        </ol>
+
+        <h4>Vérifications</h4>
+        <ul>
+          <li>Tester la résolution avec <code>nslookup nom-du-serveur</code> et en sens inverse avec l'adresse IP</li>
+          <li>Tester un <code>ping</code> par nom depuis un poste client</li>
+        </ul>
+        <!-- TODO Mathys : précise tes noms de zones et enregistrements réels, ajoute des captures du Gestionnaire DNS -->
+
+        <div class="chip-list">
+          <span class="chip">DNS</span>
+          <span class="chip">Zone directe</span>
+          <span class="chip">Zone inversée</span>
+          <span class="chip">nslookup</span>
+        </div>
+      </div>
+
+      <!-- Installation d'un service -->
+      <div class="project" style="--proj-color:#2f6690">
+        <div class="project-head">
+          <h3>Installation d'un service</h3>
+          <span class="project-context">Windows Server et Linux</span>
+        </div>
+        <p>
+          Méthode générale que j'applique pour installer, activer et vérifier un service, sur
+          Windows Server comme sur Linux (Debian, Ubuntu).
+        </p>
+
+        <h4>Sous Windows Server</h4>
+        <ol>
+          <li>Ouvrir le Gestionnaire de serveur puis « Ajouter des rôles et des fonctionnalités »</li>
+          <li>Sélectionner le serveur de destination, puis le rôle voulu et ses fonctionnalités associées</li>
+          <li>Lancer l'installation et redémarrer si nécessaire</li>
+          <li>Configurer le service depuis sa console de gestion et vérifier qu'il est démarré dans <code>services.msc</code></li>
+        </ol>
+
+        <h4>Sous Linux (Debian / Ubuntu)</h4>
+        <ol>
+          <li>Mettre à jour la liste des paquets : <code>apt update</code></li>
+          <li>Installer le service, par exemple Samba : <code>apt install samba</code></li>
+          <li>Modifier le fichier de configuration du service (ex. <code>/etc/samba/smb.conf</code>)</li>
+          <li>Activer et démarrer le service : <code>systemctl enable --now nom-du-service</code></li>
+          <li>Contrôler son état : <code>systemctl status nom-du-service</code></li>
+          <li>Autoriser les ports nécessaires dans le pare-feu si besoin</li>
+        </ol>
+
+        <h4>Vérifications</h4>
+        <ul>
+          <li>Tester l'accès au service depuis un poste client</li>
+          <li>Consulter les journaux en cas d'erreur (observateur d'événements ou <code>journalctl</code>)</li>
+        </ul>
+        <!-- TODO Mathys : précise le ou les services que tu as réellement installés (Samba, etc.) et ajoute des captures d'écran -->
+
+        <div class="chip-list">
+          <span class="chip">Windows Server</span>
+          <span class="chip">Debian</span>
+          <span class="chip">Ubuntu</span>
+          <span class="chip">Samba</span>
+          <span class="chip">systemctl</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Mathys Bussy — BTS SIO option SISR</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
